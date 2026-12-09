@@ -1,27 +1,3 @@
-@font-face {
-  font-family: Space;
-  src: url(assets/space-grotesk.woff2) format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: Barlow;
-  src: url(assets/barlow-condensed.woff2) format("woff2");
-  font-weight: 800;
-  font-display: swap;
-}
-:root {
-  color-scheme: dark;
-  --bg: #0b0e13;
-  --panel: #11151c;
-  --line: #252c36;
-  --text: #f2f6f7;
-  --muted: #a0a9b6;
-  --mint: #66f5ba;
-  --violet: #ba9afa;
-  --head: Barlow, "Arial Narrow", sans-serif;
-  --frame: #10141b;
-}
 * {
   box-sizing: border-box;
 }
@@ -33,7 +9,7 @@ body {
   background:
     radial-gradient(ellipse at 48% -45%, #1a292a 0, transparent 58%), var(--bg);
   color: var(--text);
-  font-family: Space, system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 14px;
 }
 button,
@@ -90,7 +66,7 @@ svg {
 .topbar-inner,
 main,
 footer {
-  width: min(100% - 72px, 1328px);
+  width: min(100% - 72px, var(--page-max-width));
   margin-inline: auto;
 }
 .topbar-inner {
@@ -127,7 +103,7 @@ footer {
   height: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
   color: #a4adb8;
   font-weight: 700;
   position: relative;
@@ -151,13 +127,13 @@ footer {
 .header-actions {
   display: flex;
   justify-self: end;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .icon-button {
   font-size: 18px;
   width: 38px;
   height: 38px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: #151a22;
   color: #bdc5d0;
   border: 1px solid #282f3b;
@@ -175,7 +151,7 @@ main {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-4);
   margin-bottom: 25px;
 }
 .section-kicker {
@@ -281,12 +257,12 @@ select option {
       156px,
       1fr
     );
-  gap: 12px;
+  gap: var(--space-3);
 }
 .side-panel,
 .arena-frame {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
   background: var(--frame);
   min-width: 0;
   overflow: hidden;
@@ -433,7 +409,7 @@ select option {
 }
 .form {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   align-items: center;
   min-height: 42px;
   padding: 6px 8px;
@@ -785,11 +761,11 @@ select option {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   min-height: 43px;
   background: var(--mint);
   border: 1px solid #8affcc;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: #071610;
   box-shadow: 0 0 24px #66f5ba22;
   font-size: 20px;
@@ -811,7 +787,7 @@ select option {
   display: flex;
   border: 1px solid #2b3440;
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   gap: 2px;
   background: #0c1016;
 }
@@ -865,7 +841,7 @@ select option {
   display: flex;
   gap: 4px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 3px;
   background: #10151c;
   white-space: nowrap;
@@ -900,7 +876,7 @@ select option {
   min-width: 0;
   height: 125px;
   border: 1px solid #2d3540;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: #171f27;
   padding: 0;
   transition:
@@ -995,7 +971,7 @@ select option {
 }
 .log-list li {
   display: flex;
-  gap: 12px;
+  gap: var(--space-3);
   padding: 7px 6px;
   color: #c1cbd5;
   border-top: 1px solid #242c37;
@@ -1018,7 +994,7 @@ select option {
 .catalog-card {
   background: var(--frame);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1057,7 +1033,7 @@ select option {
 .catalog-body {
   padding: 13px 15px 16px;
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   flex: 1;
 }
 .catalog-body p {
@@ -1094,7 +1070,7 @@ select option {
 }
 .history {
   display: grid;
-  gap: 8px;
+  gap: var(--space-2);
 }
 .history-row,
 .empty {
@@ -1132,7 +1108,7 @@ select option {
 footer {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-3);
   color: #9da7b4;
   border-top: 1px solid var(--line);
   margin-top: 27px;
@@ -1144,7 +1120,7 @@ dialog {
   background: var(--panel);
   color: var(--text);
   border: 1px solid #3b574d;
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
   padding: 22px;
   box-shadow: 0 18px 80px #000b;
 }
@@ -1216,13 +1192,13 @@ dialog li {
         145px,
         1fr
       );
-    gap: 8px;
+    gap: var(--space-2);
   }
   .side-art {
     min-height: 125px;
   }
   .side-details {
-    gap: 8px;
+    gap: var(--space-2);
     padding: 9px;
   }
   .stage {
@@ -1356,7 +1332,7 @@ dialog li {
   }
   .side-details {
     grid-template-columns: 1fr 1fr;
-    column-gap: 8px;
+    column-gap: var(--space-2);
   }
   .form {
     grid-column: 1/-1;
@@ -1366,7 +1342,7 @@ dialog li {
   .form div {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-2);
   }
   .form small {
     margin-bottom: 0;
@@ -1414,7 +1390,7 @@ dialog li {
     height: 26px;
   }
   .nav {
-    gap: 8px;
+    gap: var(--space-2);
   }
   .nav a {
     font-size: 11px;

@@ -26,3 +26,25 @@ Para executar os testes do motor de batalha, use Node.js 20 ou superior.
 ```sh
 npm test
 ```
+
+## Interface e produção de arte
+
+- **Figma e design system.** Os tokens de cor, fontes, espaçamento e raios ficam em `tokens.css`. Para implementar uma tela do Figma, envie o link do frame ao Codex. Use os tokens e componentes existentes, compare o resultado no desktop e no celular e salve no projeto os arquivos de arte usados pela interface.
+- **Sprites e ilustrações.** A skill [anime-evolution-art](.agents/skills/anime-evolution-art/SKILL.md) tem orientações para preparar sequências de quadros, retratos, capas e cenários.
+- **Blender.** Com o Blender disponível no terminal, renderize o quadro 1 de uma cena para PNG. O prefixo em `-o` define onde o Blender grava o quadro numerado.
+
+```sh
+npm run art:blender -- "/caminho/arena.blend" -o "/caminho/render/arena-" -F PNG -f 1
+```
+
+### Testes no navegador
+
+O Playwright roda os fluxos da arena em Chromium com tamanhos de desktop e celular. Com Node.js 20 ou superior e Python 3 instalados, execute na pasta do repositório.
+
+```sh
+npm ci
+npx playwright install chromium
+npm run test:e2e
+```
+
+Se já houver um Chromium compatível, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do executável ao rodar o teste.
