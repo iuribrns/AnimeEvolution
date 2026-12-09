@@ -1,5 +1,4 @@
-import { evolutionThresholds } from './data.js';
-
+const evolutionThresholds = [0, 34, 77];
 const maxTime = 72;
 const round = (amount) => Math.round(amount);
 

@@ -443,14 +443,14 @@ select option {
   aspect-ratio: 2.04;
   overflow: hidden;
   background: #122425;
-  --arena-image: url(assets/arena.webp);
+  --arena-image: url(../assets/cenarios/fenda-astral.webp);
 }
 .stage.ember {
-  --arena-image: url(assets/ember.webp);
+  --arena-image: url(../assets/cenarios/forja-solar.webp);
   background: #2b170f;
 }
 .stage.night {
-  --arena-image: url(assets/night.webp);
+  --arena-image: url(../assets/cenarios/santuario-lunar.webp);
   background: #17152e;
 }
 .arena-art,

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { advanceBattle, createBattle } from '../src/battle.js';
-import { fighters } from '../src/data.js';
+import { fighters } from '../../assets/personagens/elenco.js';
 
 function seeded(seed) {
   return () => {

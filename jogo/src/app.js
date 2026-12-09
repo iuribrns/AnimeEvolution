@@ -1,4 +1,5 @@
-import { arenas, fighters, portrait } from './data.js';
+import { arenas } from '../../assets/cenarios/arenas.js';
+import { fighters, portrait } from '../../assets/personagens/elenco.js';
 import { advanceBattle, createBattle } from './battle.js';
 import { createEffects } from './effects.js';
 import { icon } from './icons.js';
@@ -140,7 +141,7 @@ function renderCatalog() {
         ${[['Ataque', fighter.power], ['Velocidade', fighter.speed], ['Defesa', fighter.guard]].map(([label, value]) => `
           <div><div class="meter-line"><span>${label}</span><span>${value}</span></div><div class="meter"><span style="width:${value}%"></span></div></div>
         `).join('')}
-        <p>Especial <strong>${fighter.skill}</strong></p>
+        <p>Especial <strong>${fighter.special.name}</strong></p>
         <ol>${fighter.forms.map((form) => `<li>${form}</li>`).join('')}</ol>
         <div class="catalog-buttons">
           <button type="button" data-choose="${fighter.id}" data-side="0">Usar como lutador 1</button>
@@ -353,11 +354,11 @@ function handleEvent(event) {
     const { damage, special, deflect, dodge, critical } = event;
     const label = dodge ? 'ESQUIVA' : deflect ? `DEFESA · −${damage}` : critical ? `CRÍTICO · −${damage}` : `−${damage}`;
     animateStrike(index, special, dodge);
-    effects.add(special ? 'special' : 'hit', positions[index], positions[1 - index], color, label, fighter.style);
-    if (special) showCallout(fighter.skill, color);
+    effects.add(special ? 'special' : 'hit', positions[index], positions[1 - index], color, label, fighter.special.style);
+    if (special) showCallout(fighter.special.name, color);
     if (dodge) appendLog(`${target.fighter.name} esquivou do golpe de ${fighter.name}.`);
     else if (deflect) appendLog(`${target.fighter.name} bloqueou o golpe e recebeu ${damage} de dano.`);
-    else appendLog(`${fighter.name} usou ${special ? fighter.skill : critical ? 'um golpe crítico' : 'um ataque rápido'} e causou ${damage} de dano.`);
+    else appendLog(`${fighter.name} usou ${special ? fighter.special.name : critical ? 'um golpe crítico' : 'um ataque rápido'} e causou ${damage} de dano.`);
     sound(special ? 'special' : 'hit');
   }
 }

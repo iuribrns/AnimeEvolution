@@ -5,7 +5,7 @@ const baseURL = `http://127.0.0.1:${port}`;
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 
 export default defineConfig({
-  testDir: './e2e',
+  testDir: './jogo/e2e',
   use: {
     baseURL,
     screenshot: 'only-on-failure',

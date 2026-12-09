@@ -11,6 +11,23 @@ Jogo de duelos automáticos com seis lutadores originais inspirados em anime. O 
 
 O **Elenco** mostra os atributos, as formas e o especial de cada lutador. A aba **Histórico** guarda até 20 resultados neste navegador.
 
+## Organização do projeto
+
+```text
+assets/
+  habilidades/   Golpes especiais e efeitos associados a cada lutador
+  personagens/   Dados do elenco e uma pasta de retratos por lutador
+  cenarios/      Dados e imagens das arenas
+  interface/     Ícone, fontes e licenças das fontes
+jogo/
+  index.html     Tela principal da arena
+  src/           Interface, motor de batalha e animação
+  test/          Testes do motor
+  e2e/           Testes no navegador
+```
+
+O `index.html` da raiz abre `jogo/` e preserva os links para Arena, Elenco e Histórico.
+
 ## Rodar localmente
 
 Com Python 3 instalado, execute na pasta do repositório.
@@ -29,7 +46,7 @@ npm test
 
 ## Interface e produção de arte
 
-- **Figma e design system.** Os tokens de cor, fontes, espaçamento e raios ficam em `tokens.css`. Para implementar uma tela do Figma, envie o link do frame ao Codex. Use os tokens e componentes existentes, compare o resultado no desktop e no celular e salve no projeto os arquivos de arte usados pela interface.
+- **Figma e design system.** Os tokens de cor, fontes, espaçamento e raios ficam em `jogo/tokens.css`. Para implementar uma tela do Figma, envie o link do frame ao Codex. Use os tokens e componentes existentes, compare o resultado no desktop e no celular e salve no projeto os arquivos de arte usados pela interface.
 - **Sprites e ilustrações.** A skill [anime-evolution-art](.agents/skills/anime-evolution-art/SKILL.md) tem orientações para preparar sequências de quadros, retratos, capas e cenários.
 - **Blender.** Com o Blender disponível no terminal, renderize o quadro 1 de uma cena para PNG. O prefixo em `-o` define onde o Blender grava o quadro numerado.
 
