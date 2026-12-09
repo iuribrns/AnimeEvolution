@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e13">
+  <meta name="description" content="Monte um duelo, assista à batalha e descubra as formas de seis lutadores em Anime Evolution.">
+  <title>Anime Evolution | Arena</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#arena" aria-label="Anime Evolution, arena">
+        <img src="assets/mark.svg" alt="" width="40" height="40">
+        <span>ANIME<strong>EVOLUTION</strong></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#arena" data-view="arena" aria-current="page"><span data-icon="swords"></span>Arena</a>
+        <a href="#elenco" data-view="elenco"><span data-icon="group"></span>Elenco</a>
+        <a href="#historico" data-view="historico"><span data-icon="history"></span>Histórico</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="sound" class="icon-button" aria-label="Ativar som" aria-pressed="false" title="Ativar som" data-icon="muted"></button>
+        <button type="button" id="help" class="icon-button" aria-label="Como jogar" title="Como jogar" data-icon="help"></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="view-arena" aria-labelledby="arena-title">
+      <div class="intro">
+        <div>
+          <div class="section-kicker"><span data-icon="swords"></span> SIMULADOR DE COMBATE</div>
+          <h1 id="arena-title">ARENA DE <em>EVOLUÇÃO</em></h1>
+          <p>Escolha seus lutadores e veja quem alcança a forma final.</p>
+        </div>
+        <div class="location">
+          <span class="location-icon" data-icon="diamond"></span>
+          <label for="arena-select">CAMPO DE BATALHA
+            <span class="select-wrap"><select id="arena-select" aria-label="Campo de batalha"></select><span data-icon="chevron"></span></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="battle-layout">
+        <article class="side-panel" id="side-0" aria-label="Lutador um"></article>
+        <div class="arena-frame">
+          <div class="arena-top">
+            <span class="arena-tag"><span data-icon="crosshair"></span> ARENA DE DUELO</span>
+            <span class="clock" aria-label="Tempo de batalha"><span data-icon="clock"></span><span id="clock">00:00</span></span>
+            <span id="status"><i></i><span>PREPARAÇÃO</span></span>
+          </div>
+          <div id="stage" class="stage rift">
+            <div class="arena-art"></div>
+            <div class="stage-vignette"></div>
+            <i class="corner top-left"></i><i class="corner top-right"></i><i class="corner bottom-left"></i><i class="corner bottom-right"></i>
+            <div class="stage-grid" aria-hidden="true"></div>
+            <canvas id="effects" aria-hidden="true"></canvas>
+            <div class="fighter-token left" id="token-0" aria-hidden="true"></div>
+            <div class="fighter-token right" id="token-1" aria-hidden="true"></div>
+            <span class="versus" aria-hidden="true">VS</span>
+            <span id="callout" class="callout"></span>
+            <div id="result" class="result" hidden></div>
+            <span class="stage-location"><span data-icon="diamond"></span><span id="location-name">Fenda Astral</span></span>
+          </div>
+          <div class="arena-controls">
+            <button id="reset" type="button" class="icon-button" aria-label="Reiniciar duelo" title="Reiniciar duelo" data-icon="rotate" disabled></button>
+            <button id="play" type="button" class="primary"><span data-icon="play"></span><span>INICIAR BATALHA</span></button>
+            <div class="speed" aria-label="Velocidade de batalha" role="group">
+              <button type="button" data-speed="1" aria-pressed="true" aria-label="Velocidade 1 vezes">1×</button>
+              <button type="button" data-speed="2" aria-pressed="false" aria-label="Velocidade 2 vezes">2×</button>
+              <button type="button" data-speed="3" aria-pressed="false" aria-label="Velocidade 3 vezes">3×</button>
+            </div>
+          </div>
+        </div>
+        <article class="side-panel opponent" id="side-1" aria-label="Lutador dois"></article>
+      </div>
+
+      <section class="roster-section" aria-labelledby="roster-title">
+        <div class="roster-heading">
+          <div class="roster-label">
+            <span class="heading-icon" data-icon="group"></span>
+            <div><h2 id="roster-title">SELECIONE OS LUTADORES</h2><p>Escolha um lado e toque em um retrato.</p></div>
+          </div>
+          <div class="slot-controls" role="group" aria-label="Lado a selecionar">
+            <button type="button" data-slot="0" aria-pressed="true"><i></i>Lutador 1</button>
+            <button type="button" data-slot="1" aria-pressed="false"><i></i>Lutador 2</button>
+          </div>
+        </div>
+        <div id="roster" class="roster"></div>
+      </section>
+
+      <section class="log-section" aria-labelledby="log-title">
+        <div class="roster-label">
+          <span class="heading-icon" data-icon="activity"></span>
+          <div><h2 id="log-title">REGISTRO DO DUELO</h2><p>Golpes, defesas e transformações.</p></div>
+        </div>
+        <ol id="log" class="log-list" aria-live="off"></ol>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </section>
+
+    <section id="view-elenco" hidden aria-labelledby="elenco-title">
+      <div class="intro"><div><div class="section-kicker"><span data-icon="group"></span> LUTADORES</div><h1 id="elenco-title">ELENCO</h1><p>Compare os estilos, os especiais e as evoluções de cada lutador.</p></div></div>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <section id="view-historico" hidden aria-labelledby="history-title">
+      <div class="intro"><div><div class="section-kicker"><span data-icon="history"></span> REGISTRO DE BATALHAS</div><h1 id="history-title">HISTÓRICO</h1><p>Consulte os resultados dos últimos duelos neste navegador.</p></div></div>
+      <div id="history" class="history"></div>
+    </section>
+  </main>
+  <footer><span>Anime Evolution</span><span>Duelo automático · 1 contra 1</span></footer>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <form method="dialog">
+      <button class="icon-button close" aria-label="Fechar" data-icon="close"></button>
+      <div class="section-kicker"><span data-icon="help"></span> GUIA DA ARENA</div>
+      <h2 id="help-title">COMO JOGAR</h2>
+      <ol>
+        <li>Escolha dois lutadores diferentes e um campo de batalha.</li>
+        <li>Inicie o duelo. Os lutadores atacam, desviam e se defendem automaticamente.</li>
+        <li>Atacar, receber golpes e se defender carrega a evolução. Cada transformação recupera um pouco de vida e aumenta o dano.</li>
+        <li>Vence quem derrubar o rival ou terminar o tempo com mais vida.</li>
+      </ol>
+      <button class="primary">VOLTAR À ARENA</button>
+    </form>
+  </dialog>
+</body>
+</html>
