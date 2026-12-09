@@ -2,6 +2,8 @@
 
 Jogo de duelos automáticos com seis lutadores originais inspirados em anime. O poder de cada lutador aumenta conforme a batalha avança.
 
+**[Jogar no GitHub Pages](https://iuribrns.github.io/AnimeEvolution/)**
+
 ## Como jogar
 
 1. Escolha o lado **Lutador 1** ou **Lutador 2** e selecione um retrato. Você também pode montar o duelo pela aba **Elenco**.
